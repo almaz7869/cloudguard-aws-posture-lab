@@ -125,7 +125,7 @@
       visited.add(value);
       if (Array.isArray(value)) { value.forEach((item,index) => walk(item,`${path}[${index}]`)); return; }
       const kind = classifyObject(value);
-      const isResource = Boolean(value.Type || value.type || value.ResourceName || value.Name || kind.bucket || kind.iam || kind.group || kind.trail);
+      const isResource = Boolean(value.Type || value.type || value.ResourceName || value.Name || value.PolicyName || value.RoleName || value.BucketName || value.GroupName || value.TrailName || value.GroupId || kind.bucket || kind.iam || kind.group || kind.trail);
       const name = firstName(value,path);
       const hasProps = Boolean(value.Properties || value.properties);
       const target = hasProps ? {...value,...(value.Properties || value.properties)} : value;
