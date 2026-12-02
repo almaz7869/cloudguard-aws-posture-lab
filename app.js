@@ -130,7 +130,7 @@
       const hasProps = Boolean(value.Properties || value.properties);
       const target = hasProps ? {...value,...(value.Properties || value.properties)} : value;
       const targetKind = hasProps ? classifyObject({...target,Type:value.Type || value.type}) : kind;
-      if (isResource && (targetKind.bucket || targetKind.iam || targetKind.group || targetKind.trail)) resourceCount++;
+      if (targetKind.bucket || targetKind.iam || targetKind.group || targetKind.trail) resourceCount++;
       if (targetKind.bucket) auditBucket(target,path,name);
       if (targetKind.iam) auditPolicy(target,name);
       if (targetKind.group) auditSecurityGroup(target,path,name);
