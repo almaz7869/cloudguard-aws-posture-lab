@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071b16" />
+  <meta name="description" content="Audit exported AWS configuration locally for risky public access, overbroad IAM, and missing logging." />
+  <title>CloudGuard — AWS Posture Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-symbol"><i></i><i></i><i></i><i></i></span><span>cloud<span>guard</span></span></a>
+      <div class="workspace-chip"><span class="workspace-icon">◈</span><span><b>Security lab</b><small>Personal workspace</small></span><span class="chevrons">⌃<br/>⌄</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#audit" class="nav-link selected"><span>▤</span> Configuration audit</a>
+        <a href="#controls" class="nav-link"><span>☷</span> Security controls</a>
+        <a href="#about" class="nav-link"><span>ⓘ</span> About this tool</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="privacy-card"><span class="privacy-lock">◉</span><div><strong>Local by design</strong><p>Your configuration stays in this browser. No cloud account connection.</p></div></div>
+        <div class="user-row"><div class="user-avatar">CG</div><div><strong>CloudGuard</strong><small>Offline audit mode</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="top">
+      <header class="topbar"><div class="breadcrumb">Security <span>/</span> <strong>AWS posture lab</strong></div><div class="topbar-actions"><span class="offline-pill"><i></i> LOCAL SCAN</span><button class="help-button" id="help-button" aria-label="About this audit">?</button></div></header>
+
+      <section class="intro" id="audit">
+        <div class="intro-copy"><div class="eyebrow"><span></span> CLOUD CONFIGURATION · AWS JSON</div><h1>Find the gaps.<br/><em>Close them early.</em></h1><p>Review exported cloud settings for common security risks. Get clear evidence, priorities, and practical next steps.</p></div>
+        <div class="intro-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="shield"><span>✓</span></div><i class="spark spark-a"></i><i class="spark spark-b"></i><i class="spark spark-c"></i><div class="art-label">POSTURE<br/>MONITOR <b>01</b></div></div>
+      </section>
+
+      <section class="stats" aria-label="Audit summary">
+        <div class="score-tile"><div class="score-copy"><span class="stat-label">POSTURE SCORE</span><div class="score-number"><strong id="score-number">—</strong><span>/ 100</span></div><small id="score-caption">Run an audit to see your score</small></div><div class="score-ring" id="score-ring"><div><strong id="ring-number">—</strong><small>SCORE</small></div></div></div>
+        <div class="stat-tile"><span class="stat-label">CRITICAL</span><div class="stat-value critical-text" id="critical-count">—</div><small>Immediate attention</small><span class="stat-mark critical-mark"></span></div>
+        <div class="stat-tile"><span class="stat-label">HIGH</span><div class="stat-value high-text" id="high-count">—</div><small>Prioritize for remediation</small><span class="stat-mark high-mark"></span></div>
+        <div class="stat-tile"><span class="stat-label">RESOURCES</span><div class="stat-value" id="resource-count">—</div><small>Reviewed in this scan</small><span class="stat-mark resource-mark">◫</span></div>
+      </section>
+
+      <section class="audit-layout">
+        <div class="audit-column">
+          <div class="section-head"><div><span class="section-kicker">01 / CONFIGURATION INPUT</span><h2>Run a local audit</h2></div><span class="sample-tag"><i></i> SAMPLE DATA INCLUDED</span></div>
+          <div class="input-card">
+            <div class="input-toolbar"><label for="sample-select">START WITH A SCENARIO</label><select id="sample-select"><option value="insecure">Production account · mixed findings</option><option value="iam">IAM least privilege review</option><option value="secure">Hardened baseline · no findings</option></select><button id="upload-button" class="upload-button" type="button">Upload JSON <span>↥</span></button><input id="file-input" type="file" accept=".json,application/json" hidden /></div>
+            <label class="visually-hidden" for="config-input">AWS configuration JSON</label>
+            <textarea id="config-input" spellcheck="false" aria-label="AWS configuration JSON"></textarea>
+            <div class="input-footer"><span id="input-status">Example configuration ready</span><button id="audit-button" class="audit-button"><span>Analyze configuration</span><b>→</b></button></div>
+          </div>
+          <div class="findings-heading"><div><span class="section-kicker">02 / RESULTS</span><h2>What needs attention?</h2></div><div class="result-tools"><span id="finding-total">Run an audit</span><button id="export-button" disabled>Export report <span>↗</span></button></div></div>
+          <div class="filter-row" role="group" aria-label="Filter findings"><button class="filter-chip active" data-filter="all">All <span id="all-filter-count">0</span></button><button class="filter-chip" data-filter="Critical">Critical</button><button class="filter-chip" data-filter="High">High</button><button class="filter-chip" data-filter="Medium">Medium</button><button class="filter-chip" data-filter="Low">Low</button></div>
+          <div class="findings-list" id="findings-list" aria-live="polite"><div class="empty-state"><span class="empty-icon">⌁</span><strong>Your findings will appear here</strong><p>Run the included example or paste an exported AWS JSON configuration to get started.</p></div></div>
+        </div>
+
+        <aside class="controls-column" id="controls">
+          <div class="side-card controls-card"><div class="side-card-head"><div><span class="section-kicker">COVERAGE</span><h3>What this checks</h3></div><span class="coverage-icon">⌘</span></div><ul class="control-list"><li><span class="control-check">✓</span><span><strong>Public exposure</strong><small>S3 access blocks and network rules</small></span></li><li><span class="control-check">✓</span><span><strong>Identity permissions</strong><small>Wildcard IAM actions and resources</small></span></li><li><span class="control-check">✓</span><span><strong>Data protection</strong><small>Encryption and access logging</small></span></li><li><span class="control-check">✓</span><span><strong>Audit trail</strong><small>CloudTrail logging and validation</small></span></li></ul><div class="coverage-foot"><span>RULE SET</span><strong>CG-AWS-01 <i>·</i> v1.0</strong></div></div>
+          <div class="side-card scorecard" id="about"><span class="scorecard-label">HOW TO READ THE SCORE</span><div class="score-scale"><span><i class="scale-dot good"></i>80–100</span><b>Strong</b></div><div class="score-scale"><span><i class="scale-dot watch"></i>60–79</span><b>Review</b></div><div class="score-scale"><span><i class="scale-dot risk"></i>0–59</span><b>Needs work</b></div><p>The score is a prioritization aid from these checks, not a certification or complete cloud assessment.</p></div>
+          <div class="local-note"><span>i</span><p><strong>No credentials required.</strong> This demo analyzes JSON locally and does not connect to AWS or send your configuration anywhere.</p></div>
+        </aside>
+      </section>
+
+      <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-symbol"><i></i><i></i><i></i><i></i></span><span>cloud<span>guard</span></span></a><span>BUILT FOR SAFER CLOUDS · SCANS STAY LOCAL</span><a href="https://github.com/almaz7869/cloudguard-aws-posture-lab" target="_blank" rel="noreferrer">SOURCE CODE ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="about-dialog"><button id="close-dialog" aria-label="Close">×</button><span class="dialog-icon">◈</span><p class="section-kicker">CLOUDGUARD · RULE-BASED AUDIT</p><h2>Security signals,<br/>without cloud access.</h2><p>This educational lab parses AWS-style JSON exports in your browser. It flags a focused set of risky patterns in S3, IAM, security groups, and CloudTrail, then suggests a starting point for remediation.</p><p>It does not call AWS APIs, prove a resource is secure, or replace a full cloud security review.</p><button class="dialog-done" id="dialog-done">Got it</button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
