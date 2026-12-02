@@ -124,9 +124,9 @@
       if (!value || typeof value !== 'object' || visited.has(value)) return;
       visited.add(value);
       if (Array.isArray(value)) { value.forEach((item,index) => walk(item,`${path}[${index}]`)); return; }
+      const kind = classifyObject(value);
       const isResource = Boolean(value.Type || value.type || value.ResourceName || value.Name || kind.bucket || kind.iam || kind.group || kind.trail);
       const name = firstName(value,path);
-      const kind = classifyObject(value);
       const hasProps = Boolean(value.Properties || value.properties);
       const target = hasProps ? {...value,...(value.Properties || value.properties)} : value;
       const targetKind = hasProps ? classifyObject({...target,Type:value.Type || value.type}) : kind;
